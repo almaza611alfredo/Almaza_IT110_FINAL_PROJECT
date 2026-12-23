@@ -1,40 +1,39 @@
 # Personal Portfolio with Admin Dashboard
 
 **IT 110 – Web Systems and Technologies (Final Project)**  
-**Student:** Jhon Lee Angeles Emboy  
+**Student:** Alfredo Almaza  
 **Institution:** Caraga State University – Main Campus  
 **Location:** Butuan City, Philippines  
 
-A full-stack personal portfolio web application with a private admin dashboard built using the **Laravel Vue Starter Kit** (Laravel, Vue 3, Inertia.js, Tailwind CSS, FormKit, and Lucide icons). Visitors can view my profile, skills, and published projects, or send a message through the contact form. The portfolio owner can sign in to manage projects and view incoming messages in a private inbox.
+A full-stack personal portfolio web application with a private admin dashboard built using the **Laravel Vue Starter Kit** (Laravel, Vue 3, Inertia.js, Tailwind CSS, FormKit, and Lucide icons). Visitors can view my profile, Information Systems skills, and published projects, or send a message through the contact form. As the portfolio owner, I can sign in to manage projects and view incoming inquiries in a private inbox.
 
 ---
 
 ## Features
 
 ### Public Portfolio (`/`)
-* Responsive hero section with profile photo and short bio
-* Skills & Technologies badges
-* Dynamic Featured Projects grid pulled from the database
-* Light & Dark mode toggle powered by `useAppearance()`
-* Subtle animated emerald/teal ambient glow over a dot-grid background
+- Sticky profile rail with avatar badge (`AA`), Information Systems bio, navigation links, and Admin Login access
+- Skills & Technologies section tailored to Information Systems
+- Dynamic Featured Projects grid pulled from the database
+- Custom **obsidian-forest glassmorphism** UI (`#0A0C09`, `#1B1F1A`, `#2D3F0E`, `#8CB31D`) with ambient glass orbs
 
 ### Admin Dashboard (Owner Only)
-* **Manage Projects:** Create, edit, search, and delete portfolio projects using **FormKit** with server-side validation via Laravel Form Requests. Changes immediately reflect on the public portfolio after refreshing.
-* **Owner Access Control:** Restricted to the authenticated portfolio owner account; signed-out visitors are redirected to login, and signed-in non-owners are denied access.
-* **Full Light & Dark Mode Sync:** Consistent theming across both the public site and administrative views (`ManageProjects.vue`, `Inbox.vue`).
+- **Control Center (`Dashboard.vue`):** Asymmetric bento layout with quick navigation to Manage Projects, Open Inbox, and a Live Site preview card.
+- **Manage Projects (`ManageProjects.vue`):** Create, edit, filter/search, and delete portfolio projects using **FormKit** inside a collapsible top drawer, backed by server-side validation via Laravel Form Requests (`StoreProjectRequest` / `UpdateProjectRequest`). Changes reflect immediately on the public portfolio.
+- **Owner Access Control:** Protected by `auth`, `verified`, and custom `owner` middleware that checks the signed-in user's email against `config('app.portfolio_owner_email')`.
 
 ### Bonus Modules
-* **Contact & Inbox:** Visitors can submit their name, email, and message via the public portfolio contact form. Submissions are saved to the database and appear in the owner's private **Inbox**, where messages can be filtered (All / Unread / Read), searched, marked as read, replied to via email, or deleted.
+- **Contact & Inbox (`Inbox.vue` & `MessageController.php`):** Visitors can submit inquiries via the public contact form (`POST /contact`). Submissions are saved to the database and displayed in a split-pane reader where messages can be searched, filtered (**All / Unread / Read**), marked as read (`PATCH /inbox/{message}/read`), replied to via email, or deleted (`DELETE /inbox/{message}`).
 
 ---
 
 ## Tech Stack
-* **Backend:** Laravel (PHP) & Inertia.js
-* **Frontend:** Vue 3, TypeScript, Tailwind CSS
-* **Forms & Validation:** FormKit (frontend) & Laravel Form Requests (server-side)
-* **Icons:** Lucide Vue Next
-* **Local Environment:** Laravel Herd (Windows)
-* **Database:** SQLite / MySQL *(update to whichever you are submitting with)*
+- **Backend:** Laravel (PHP) & Inertia.js
+- **Frontend:** Vue 3, TypeScript, Tailwind CSS
+- **Forms & Validation:** FormKit (frontend) & Laravel Form Requests (server-side)
+- **Icons:** Lucide Vue Next
+- **Local Environment:** Laravel Herd (Windows)
+- **Database:** SQLite / MySQL
 
 ---
 
@@ -42,38 +41,5 @@ A full-stack personal portfolio web application with a private admin dashboard b
 
 ### 1. Clone the repository
 ```bash
-git clone <your-repository-url>
-cd <your-project-folder>
-
-2. Install dependencies
-Bash
-composer install
-npm install
-
-3. Configure environment
-Bash
-cp .env.example .env
-php artisan key:generate
-
-4. Database Setup
-This project uses SQLite (or replace with MySQL details if applicable) with two main custom tables:
-
-projects (id, title, description, category, project_url, timestamps)
-
-messages (id, name, email, message, is_read, timestamps)
-
-Plus the starter kit's users table for authentication.
-
-To run the migrations:
-
-Bash
-# If using SQLite, make sure the database file exists:
-touch database/database.sqlite
-
-php artisan migrate
-
-5. Build frontend assets & run the app
-Bash
-npm run build
-# Or for local development:
-composer run dev
+git clone [https://github.com/almaza611alfredo/Almaza_IT110_FINAL_PROJECT.git](https://github.com/almaza611alfredo/Almaza_IT110_FINAL_PROJECT.git)
+cd Almaza_IT110_FINAL_PROJECT
